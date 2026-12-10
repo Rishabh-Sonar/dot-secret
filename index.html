@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10101a" />
+  <meta name="description" content="Turn messages into DOT SECRET and decode them back, right in your browser." />
+  <title>DOT SECRET — Your words, your secret code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="DOT SECRET home"><span class="brand-mark"><i></i><i></i><i></i></span><span>DOT<span class="brand-light">SECRET</span></span></a>
+    <nav aria-label="Main navigation"><a class="nav-link active" href="#home">Home</a><a class="nav-link" href="#converter">Converter</a><a class="nav-link" href="#how-it-works">How it works</a></nav>
+    <div class="header-actions"><button id="themeToggle" class="icon-button" aria-label="Switch to light theme" title="Toggle theme"><span id="themeIcon">☼</span></button></div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-content"><div class="eyebrow"><span class="live-dot"></span> YOUR MESSAGE, IN A NEW LANGUAGE</div>
+        <h1>Your words.<br /><span>Your secret code.</span></h1>
+        <p>Turn ordinary messages into a trail of dots. Share the code, let someone decode it, and keep the conversation yours.</p>
+        <a class="button button-primary hero-cta" href="#converter">Get started <span>↓</span></a>
+        <div class="hero-sample"><span>HELLO</span><span class="sample-arrow">→</span><span class="dot-sample">........ ..... ............ ............ ............</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core"><div class="core-dots"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div><span class="float-dot d1"></span><span class="float-dot d2"></span><span class="float-dot d3"></span><span class="float-dot d4"></span><span class="float-dot d5"></span></div>
+    </section>
+
+    <section id="converter" class="converter-section section-wrap">
+      <div class="section-heading"><div><div class="eyebrow muted-eyebrow">THE CONVERTER</div><h2>Make your message <span>unreadable.</span></h2></div><div class="local-badge"><span>●</span> Processed locally</div></div>
+      <div class="converter-card">
+        <div class="tabs" role="tablist" aria-label="Conversion mode"><button class="tab active" id="encodeTab" role="tab" aria-selected="true" aria-controls="encodePanel"><span class="tab-icon">A<span>→</span>·</span> Text to dots</button><button class="tab" id="decodeTab" role="tab" aria-selected="false" aria-controls="decodePanel"><span class="tab-icon">·<span>→</span>A</span> Dots to text</button></div>
+        <div id="encodePanel" class="panel" role="tabpanel" aria-labelledby="encodeTab"><div class="field-grid"><div class="field-column"><div class="field-label"><label for="plainInput">YOUR MESSAGE</label><span class="field-hint">Type anything to get started</span></div><textarea id="plainInput" placeholder="Write your message here…" spellcheck="false"></textarea><div class="field-meta"><span id="plainStats">0 characters · 0 words</span><button class="text-action" id="clearPlain">Clear</button></div></div><div class="direction-arrow">→</div><div class="field-column"><div class="field-label"><label for="encodedOutput">DOT CODE</label><span class="field-hint">Ready to send</span></div><textarea id="encodedOutput" placeholder="Your dot code will appear here…" readonly spellcheck="false"></textarea><div class="field-meta"><span id="encodedStats">0 characters</span><button class="text-action" id="copyEncoded">Copy code</button></div></div></div><div class="panel-actions"><span class="privacy-note"><span>◈</span> Your message stays on this device</span><div class="action-group"><button class="button button-secondary" id="shareWhatsApp">↗ <span>Share on WhatsApp</span></button><button class="button button-primary" id="encodeButton">Convert to dots <span>→</span></button></div></div></div>
+        <div id="decodePanel" class="panel hidden" role="tabpanel" aria-labelledby="decodeTab"><div class="field-grid"><div class="field-column"><div class="field-label"><label for="dotInput">PASTE DOT CODE</label><span class="field-hint">Spaces separate letters; / separates words</span></div><textarea id="dotInput" placeholder="Paste dot code here…" spellcheck="false"></textarea><div class="field-meta"><span id="dotStats">0 characters</span><button class="text-action" id="clearDots">Clear</button></div></div><div class="direction-arrow">→</div><div class="field-column"><div class="field-label"><label for="decodedOutput">YOUR MESSAGE</label><span class="field-hint">Decoded text</span></div><textarea id="decodedOutput" placeholder="Your decoded message will appear here…" readonly spellcheck="false"></textarea><div class="field-meta"><span id="decodedStats">0 characters · 0 words</span><button class="text-action" id="copyDecoded">Copy message</button></div></div></div><div id="decodeError" class="error-message" role="alert" aria-live="polite"></div><div class="panel-actions"><span class="privacy-note"><span>◈</span> Your message stays on this device</span><button class="button button-primary" id="decodeButton">Decode message <span>→</span></button></div></div>
+      </div>
+      <div class="converter-foot"><span>Letters are separated by spaces</span><span class="rule-chip"><span class="slash-chip">/</span> separates words</span></div>
+    </section>
+
+    <section id="how-it-works" class="how-section section-wrap"><div class="section-heading"><div><div class="eyebrow muted-eyebrow">SIMPLE BY DESIGN</div><h2>Three steps. <span>One secret.</span></h2></div><p class="section-intro">Make a code, send it to a friend, and decode it together.</p></div><div class="steps"><article class="step-card"><div class="step-number">01</div><div class="step-icon">✎</div><h3>Write your message</h3><p>Type a message in the text-to-dots converter. Uppercase, lowercase, punctuation and more are supported.</p><div class="step-example">HELLO <span>→</span> ........ ..... ............ ............ ............</div></article><article class="step-card"><div class="step-number">02</div><div class="step-icon">···</div><h3>Share the code</h3><p>Copy your dot code or open WhatsApp to send it straight to someone.</p><div class="step-example share-example">........ ..... / ............... ..........</div></article><article class="step-card"><div class="step-number">03</div><div class="step-icon">⌕</div><h3>Decode together</h3><p>Paste the code into DOT SECRET and turn those dots back into words.</p><div class="step-example">........ ..... <span>→</span> HELLO</div></article></div><div class="notice-card"><span class="notice-icon">ⓘ</span><p><strong>A note on privacy.</strong> DOT SECRET is a playful code, not encryption. Anyone who knows the code can read a message. Conversion happens in your browser; messages are not saved.</p></div></section>
+  </main>
+  <footer class="footer"><a class="brand footer-brand" href="#home"><span class="brand-mark"><i></i><i></i><i></i></span><span>DOT<span class="brand-light">SECRET</span></span></a><span>A little mystery, right in your browser.</span><a href="#home">Back to top ↑</a></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script defer src="src/codec.js"></script>
+  <script defer src="src/main.js"></script>
+</body>
+</html>
